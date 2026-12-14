@@ -8,11 +8,12 @@
     "ENC_Euphony"
   ],
   "contact": {
-    "homepage": ""
+    "homepage": "https://modrinth.com/mod/book-scroll-enc",
+    "sources": "https://github.com/pynickle/book-scroll"
   },
-  "license": "MIT",
+  "license": "AGPL-3.0-only",
   "icon": "assets/book_scroll/icon.png",
-  "environment": "*",
+  "environment": "client",
   "entrypoints": {
     "main": [
       "com.euphony.book_scroll.fabric.BookScrollFabric"
@@ -29,8 +30,8 @@
   ],
   "depends": {
     "fabricloader": ">=0.18",
-    "minecraft": "~26.1",
-    "java": ">=21",
+    "minecraft": "26.1.2",
+    "java": ">=25",
     "fabric-api": "*"
   },
   "suggests": {

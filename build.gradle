@@ -1,6 +1,6 @@
 plugins {
-    id 'dev.architectury.loom-no-remap' version '1.14-SNAPSHOT' apply false
-    id 'architectury-plugin' version '3.5-SNAPSHOT'
+    id 'dev.architectury.loom-no-remap' version '1.17.495' apply false
+    id 'architectury-plugin' version '3.5.170'
 }
 
 architectury {
@@ -8,36 +8,61 @@ architectury {
 }
 
 subprojects {
-    if (it.name != "neoforge_coremods") {
-        apply plugin: "dev.architectury.loom-no-remap"
-    }
+    apply plugin: 'dev.architectury.loom-no-remap'
+    apply plugin: 'architectury-plugin'
+
+    group = rootProject.maven_group
+    version = rootProject.mod_version
+    base.archivesName = rootProject.archives_name
 
     repositories {
-        maven { url "https://maven.neoforged.net/releases/" }
-        maven {
-            name 'Xander Maven'
-            url 'https://maven.isxander.dev/releases'
-        }
+        maven { url = 'https://maven.isxander.dev/releases' }
+        maven { url = 'https://maven.neoforged.net/releases/' }
+    }
+
+    dependencies {
+        minecraft "com.mojang:minecraft:$minecraft_version"
+    }
+
+    java.withSourcesJar()
+    tasks.withType(JavaCompile).configureEach {
+        options.encoding = 'UTF-8'
+        options.release = 25
     }
 }
 
-allprojects {
-    apply plugin: 'java'
-
-    version = rootProject.mod_version
-
-    base {
-        archivesName = rootProject.archives_name
+configure([project(':fabric'), project(':neoforge')]) {
+    configurations {
+        common { canBeConsumed = false }
+        commonJar { canBeConsumed = false }
+        compileClasspath.extendsFrom common
+        runtimeClasspath.extendsFrom common
     }
 
-    group = rootProject.maven_group
-
-    if (it.name != "neoforge_coremods") {
-        apply plugin: 'architectury-plugin'
+    def platform = project.name == 'fabric' ? 'Fabric' : 'NeoForge'
+    dependencies {
+        common(project(path: ':common')) { transitive = false }
+        commonJar(project(path: ':common', configuration: "transformProduction$platform")) {
+            transitive = false
+        }
     }
 
-    tasks.withType(JavaCompile).configureEach {
-        options.encoding = "UTF-8"
-        options.release = 25
+    processResources {
+        inputs.property 'version', project.version
+        filesMatching(['fabric.mod.json', 'META-INF/neoforge.mods.toml']) {
+            expand version: project.version
+        }
+    }
+
+    jar {
+        dependsOn configurations.commonJar
+        from({ configurations.commonJar.collect { zipTree(it) } }) {
+            exclude 'META-INF/MANIFEST.MF', 'architectury.common.json'
+        }
+        from rootProject.file('LICENSE')
+    }
+
+    sourcesJar {
+        from project(':common').sourceSets.main.allSource
     }
 }

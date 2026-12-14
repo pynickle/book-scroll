@@ -1,5 +1,6 @@
 package com.euphony.book_scroll.mixin;
 
+import com.euphony.book_scroll.service.BookScrollHelper;
 import com.euphony.book_scroll.utils.mc.KeyUtils;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.BookViewScreen;
@@ -27,7 +28,7 @@ public abstract class BookViewScreenMixin extends Screen {
     protected abstract void pageForward();
 
     @Unique
-    private double book_scroll$progress = 0;
+    private final BookScrollHelper book_scroll$scroll = new BookScrollHelper();
 
     protected BookViewScreenMixin(Component component) {
         super(component);
@@ -35,28 +36,16 @@ public abstract class BookViewScreenMixin extends Screen {
 
     @Override
     public boolean mouseScrolled(double mouseX, double mouseY, double horizontalAmount, double verticalAmount) {
-        double scrollDelta = verticalAmount + horizontalAmount;
-        double speedFactor = KeyUtils.hasControlDown() ? config.ctrlSpeedMultiplier : 1.0;
-        book_scroll$progress += scrollDelta * speedFactor;
+        int turns = book_scroll$scroll.turns(
+                verticalAmount + horizontalAmount,
+                KeyUtils.hasControlDown() ? config.ctrlSpeedMultiplier : 1,
+                currentPage,
+                getNumPages());
+        int before = currentPage;
+        for (int i = 0; i < turns; i++) pageBack();
+        for (int i = 0; i > turns; i--) pageForward();
 
-        boolean pageTurned = false;
-        if (book_scroll$progress >= 1.0) {
-            while (book_scroll$progress >= 1.0) {
-                book_scroll$progress -= 1.0;
-                this.pageBack();
-                pageTurned = true;
-            }
-        } else if (book_scroll$progress < 0.0) {
-            while (book_scroll$progress < 0.0) {
-                book_scroll$progress += 1.0;
-                if (this.currentPage < this.getNumPages() - 1) {
-                    this.pageForward();
-                }
-                pageTurned = true;
-            }
-        }
-
-        if (pageTurned && config.enablePageTurnSound) {
+        if (currentPage != before && config.enablePageTurnSound) {
             this.minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.BOOK_PAGE_TURN, 1.0F));
         }
         return true;
