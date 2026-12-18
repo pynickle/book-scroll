@@ -1,3 +1,13 @@
+## [2.0.0](https://github.com/pynickle/book-scroll/compare/v1.1.0...v2.0.0) (2026-12-18)
+
+### ⚠ BREAKING CHANGES
+
+* Book Scroll now targets Minecraft 1.21.1 and replaces the 26.1.2 build.
+
+### ✨ Features
+
+* support book scrolling on Minecraft 1.21.1 for Fabric and NeoForge ([a962eea](https://github.com/pynickle/book-scroll/commit/a962eead520c82df6db1435996611a3c44a06cc8))
+
 ## [1.1.0](https://github.com/pynickle/book-scroll/compare/v1.0.1...v1.1.0) (2026-12-18)
 
 ### ✨ Features
