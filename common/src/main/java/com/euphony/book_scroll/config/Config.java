@@ -12,6 +12,7 @@ import net.minecraft.network.chat.Component;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.net.URI;
 import java.util.Collections;
 
 import static com.euphony.book_scroll.BookScroll.LOGGER;
@@ -65,14 +66,14 @@ public class Config {
 
     public Screen makeScreen(Screen parent) {
         Minecraft mc = Minecraft.getInstance();
-        String link = "https://modrinth.com/mod/yacl";
+        URI link = URI.create("https://modrinth.com/mod/yacl");
 
         return new ConfirmScreen(
                 clicked -> {
                     if (clicked) {
                         ConfirmLinkScreen.confirmLinkNow(parent, link);
                     } else {
-                        mc.setScreen(parent);
+                        mc.gui.setScreen(parent);
                     }
                 },
                 Component.translatable("text.book_scroll.help.missing"),

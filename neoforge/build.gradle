@@ -7,7 +7,7 @@ configurations.developmentNeoForge.extendsFrom configurations.common
 
 dependencies {
     neoForge "net.neoforged:neoforge:$neoforge_version"
-    implementation("maven.modrinth:yacl:$yacl_version-neoforge") {
+    implementation("dev.isxander:yet-another-config-lib:$yacl_version-neoforge") {
         exclude group: 'net.neoforged.fancymodloader', module: 'loader'
     }
 }

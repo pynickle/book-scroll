@@ -17,8 +17,8 @@ repositories {
 }
 
 dependencies {
-    modImplementation "net.fabricmc:fabric-loader:$fabric_loader_version"
-    modImplementation "net.fabricmc.fabric-api:fabric-api:$fabric_api_version"
-    modImplementation "maven.modrinth:yacl:$yacl_version-fabric"
-    modImplementation "com.terraformersmc:modmenu:$modmenu_version"
+    implementation "net.fabricmc:fabric-loader:$fabric_loader_version"
+    implementation "net.fabricmc.fabric-api:fabric-api:$fabric_api_version"
+    implementation "dev.isxander:yet-another-config-lib:$yacl_version-fabric"
+    implementation "com.terraformersmc:modmenu:$modmenu_version"
 }

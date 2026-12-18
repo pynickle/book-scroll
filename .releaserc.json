@@ -1,6 +1,6 @@
 {
   "branches": [
-    "mc-1.21.1"
+    "master"
   ],
   "plugins": [
     [
@@ -111,10 +111,10 @@
       "semantic-release-minecraft",
       {
         "game_versions": [
-          "1.21.1"
+          "26.4"
         ],
         "mod_loaders": "${ loader }",
-        "display_name": "[${ name } 1.21.1] ${ nextRelease.version }",
+        "display_name": "[${ name } 26.4] ${ nextRelease.version }",
         "glob": "${ loader }/build/libs/book_scroll-${ nextRelease.version }.jar",
         "dependencies": [
           {
@@ -136,16 +136,15 @@
         ],
         "curseforge": {
           "project_id": "1507976",
-          "java_versions": 21,
+          "java_versions": 25,
           "environments": "client"
         },
         "modrinth": {
           "project_id": "o49QlWKJ",
           "environment": "client_only",
-          "version_number": "${ nextRelease.version }+mc1.21.1-${ loader }"
+          "version_number": "${ nextRelease.version }+mc26.4-${ loader }"
         }
       }
     ]
-  ],
-  "tagFormat": "v${version}"
+  ]
 }

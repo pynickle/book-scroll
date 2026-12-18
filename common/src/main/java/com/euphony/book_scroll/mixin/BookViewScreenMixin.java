@@ -46,7 +46,7 @@ public abstract class BookViewScreenMixin extends Screen {
         for (int i = 0; i > turns; i--) pageForward();
 
         if (currentPage != before && config.enablePageTurnSound) {
-            this.minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.BOOK_PAGE_TURN, 1.0F));
+            this.minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.BOOK_PAGE_TURN));
         }
         return true;
     }
