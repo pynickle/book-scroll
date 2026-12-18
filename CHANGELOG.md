@@ -1,3 +1,9 @@
+## [1.1.0](https://github.com/pynickle/book-scroll/compare/v1.0.1...v1.1.0) (2026-12-18)
+
+### ✨ Features
+
+* support book scrolling on Minecraft 26.1.2 for Fabric and NeoForge ([15baaea](https://github.com/pynickle/book-scroll/commit/15baaea1e9ee13fac7b29fb4e480f7b621ae2083))
+
 ## [1.0.1](https://github.com/pynickle/book-scroll/compare/v1.0.0...v1.0.1) (2026-04-08)
 
 ### 🚀 Improvements
