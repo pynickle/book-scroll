@@ -7,7 +7,7 @@ public final class KeyUtils {
     private KeyUtils() {}
 
     public static boolean hasControlDown() {
-        return InputConstants.isKeyDown(Minecraft.getInstance().getWindow(), 341)
-                || InputConstants.isKeyDown(Minecraft.getInstance().getWindow(), 345);
+        return InputConstants.isKeyDown(Minecraft.getInstance().getWindow().getWindow(), InputConstants.KEY_LCONTROL)
+                || InputConstants.isKeyDown(Minecraft.getInstance().getWindow().getWindow(), InputConstants.KEY_RCONTROL);
     }
 }

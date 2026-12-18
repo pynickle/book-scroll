@@ -3,8 +3,8 @@ architectury {
 }
 
 dependencies {
-    implementation "net.fabricmc:fabric-loader:$fabric_loader_version"
-    implementation "dev.isxander:yet-another-config-lib:$yacl_version-fabric"
+    modImplementation "net.fabricmc:fabric-loader:$fabric_loader_version"
+    modImplementation "maven.modrinth:yacl:$yacl_version-fabric"
 
     testImplementation platform('org.junit:junit-bom:6.1.3')
     testImplementation 'org.junit.jupiter:junit-jupiter'

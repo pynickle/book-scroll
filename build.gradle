@@ -1,6 +1,6 @@
 plugins {
-    id 'dev.architectury.loom-no-remap' version '1.17.495' apply false
-    id 'architectury-plugin' version '3.5.170'
+    id 'dev.architectury.loom' version '1.13.469' apply false
+    id 'architectury-plugin' version '3.4.164'
 }
 
 architectury {
@@ -8,7 +8,7 @@ architectury {
 }
 
 subprojects {
-    apply plugin: 'dev.architectury.loom-no-remap'
+    apply plugin: 'dev.architectury.loom'
     apply plugin: 'architectury-plugin'
 
     group = rootProject.maven_group
@@ -16,18 +16,22 @@ subprojects {
     base.archivesName = rootProject.archives_name
 
     repositories {
-        maven { url = 'https://maven.isxander.dev/releases' }
+        maven {
+            url = 'https://api.modrinth.com/maven'
+            content { includeGroup 'maven.modrinth' }
+        }
         maven { url = 'https://maven.neoforged.net/releases/' }
     }
 
     dependencies {
-        minecraft "com.mojang:minecraft:$minecraft_version"
+        minecraft "net.minecraft:minecraft:$minecraft_version"
+        mappings loom.officialMojangMappings()
     }
 
     java.withSourcesJar()
     tasks.withType(JavaCompile).configureEach {
         options.encoding = 'UTF-8'
-        options.release = 25
+        options.release = 21
     }
 }
 
@@ -41,7 +45,7 @@ configure([project(':fabric'), project(':neoforge')]) {
 
     def platform = project.name == 'fabric' ? 'Fabric' : 'NeoForge'
     dependencies {
-        common(project(path: ':common')) { transitive = false }
+        common(project(path: ':common', configuration: 'namedElements')) { transitive = false }
         commonJar(project(path: ':common', configuration: "transformProduction$platform")) {
             transitive = false
         }
